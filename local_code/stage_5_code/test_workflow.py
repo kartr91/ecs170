@@ -9,8 +9,8 @@ import sys
 import tempfile
 import unittest
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(PROJECT_ROOT))
+PROJECT_DIR = Path('/Users/kartrathi/ECS 170 AI project/ecs170proj')
+sys.path.insert(0, str(PROJECT_DIR))
 
 import numpy as np
 import scipy.sparse as sp

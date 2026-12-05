@@ -4,8 +4,8 @@ import csv
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'result/stage_5_result/report_figures'
+PROJECT_DIR = Path('/Users/kartrathi/ECS 170 AI project/ecs170proj')
+OUT = PROJECT_DIR / 'result/stage_5_result/report_figures'
 
 import matplotlib
 matplotlib.use('Agg')
@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 def main():
     # reuse completed runs; this script does not train models or package source code
     OUT.mkdir(parents=True, exist_ok=True)
-    results = ROOT / 'result/stage_5_result/label_budget_3_splits'
+    results = PROJECT_DIR / 'result/stage_5_result/label_budget_3_splits'
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.65), constrained_layout=True)
     for ax, dataset in zip(axes, ['cora', 'citeseer', 'pubmed']):
         run = results / 'labels_20' / dataset / 'split_000_seed_0'

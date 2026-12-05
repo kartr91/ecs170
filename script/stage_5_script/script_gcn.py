@@ -5,9 +5,9 @@ import csv
 from pathlib import Path
 import sys
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_DIR = Path('/Users/kartrathi/ECS 170 AI project/ecs170proj')
 # allow this script to import the project when called directly from the terminal
-sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_DIR))
 
 import numpy as np
 
@@ -18,7 +18,7 @@ from local_code.stage_5_code.Result_Saver import Result_Saver, write_json
 from local_code.stage_5_code.Setting_Random_Split import Setting_Random_Split
 
 
-PAPER_ACCURACY = {'cora': 80.1, 'citeseer': 67.9, 'pubmed': 78.9}
+PAPER_ACCURACY = {'cora': 80.1, 'citeseer': 67.9, 'pubmed': 78.9} # references from the GCN paper
 
 
 def aggregate_runs(records):
@@ -77,8 +77,8 @@ def parse_args():
     parser.add_argument('--epochs', type=int, default=200)
     parser.add_argument('--patience', type=int, default=10, help='0 disables early stopping')
     parser.add_argument('--log-every', type=int, default=10)
-    parser.add_argument('--data-root', type=Path, default=PROJECT_ROOT / 'data/stage_5_data')
-    parser.add_argument('--output', type=Path, default=PROJECT_ROOT / 'result/stage_5_result/cora_baseline')
+    parser.add_argument('--data-root', type=Path, default=PROJECT_DIR / 'data/stage_5_data')
+    parser.add_argument('--output', type=Path, default=PROJECT_DIR / 'result/stage_5_result/cora_baseline')
     args = parser.parse_args()
     if args.output.exists():
         parser.error(f'Output already exists: {args.output}; choose a fresh --output directory')
@@ -129,7 +129,6 @@ def main():
                 write_json(args.output / 'runs.json', records)
                 write_json(args.output / 'comparison.json', aggregate_runs(records))
                 print(f"Test accuracy={metrics['accuracy']:.3%}; macro F1={metrics['f1_macro']:.4f}")
-    # write a spreadsheet-friendly comparison in addition to detailed json results
     with (args.output / 'comparison.csv').open('w', newline='') as target:
         writer = csv.writer(target)
         writer.writerow([

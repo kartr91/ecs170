@@ -5,8 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
+PROJECT_DIR = Path('/Users/kartrathi/ECS 170 AI project/ecs170proj')
+sys.path.insert(0, str(PROJECT_DIR))
 import numpy as np
 import torch
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
@@ -15,8 +15,8 @@ from local_code.stage_5_code.Method_GCN import Method_GCN
 from local_code.stage_5_code.Result_Saver import write_json
 from local_code.stage_5_code.Setting_Random_Split import apply_graph_mode, make_label_budget_split
 
-OUT = ROOT / 'result/stage_5_result/model_ablations_3_splits'
-BASE = ROOT / 'result/stage_5_result/label_budget_3_splits/labels_20'
+OUT = PROJECT_DIR / 'result/stage_5_result/model_ablations_3_splits'
+BASE = PROJECT_DIR / 'result/stage_5_result/label_budget_3_splits/labels_20'
 # each variant changes depth, width, or graph connections relative to the baseline
 VARIANTS = {
     'baseline': {'hidden_sizes': [16], 'graph_mode': 'citations'},
@@ -47,12 +47,12 @@ def run_experiments():
             print(f'Reusing completed {variant}')
             continue
         # use the ordinary runner so ablations follow the same training procedure
-        command = [sys.executable, '-B', str(ROOT / 'script/stage_5_script/script_gcn.py'),
+        command = [sys.executable, '-B', str(PROJECT_DIR / 'script/stage_5_script/script_gcn.py'),
                    '--datasets', 'cora', 'citeseer', 'pubmed', '--runs', '3', '--train-per-class', '20',
                    '--hidden-sizes', *map(str, config['hidden_sizes']),
                    '--graph-mode', config['graph_mode'], '--log-every', '200', '--output', str(folder)]
         print(f'Starting {variant}: {config}')
-        subprocess.run(command, cwd=ROOT, check=True)
+        subprocess.run(command, cwd=PROJECT_DIR, check=True)
         # show that this variant finished before moving on to the next one
         print(f'Completed {variant}')
 
@@ -62,7 +62,7 @@ def audit_and_summarize():
     rows = []
     for dataset in ['cora', 'citeseer', 'pubmed']:
         loader = Dataset_Loader_Node_Classification(dName=dataset)
-        loader.dataset_source_folder_path = ROOT / 'data/stage_5_data' / dataset
+        loader.dataset_source_folder_path = PROJECT_DIR / 'data/stage_5_data' / dataset
         graph = apply_graph_mode(loader.load())
         baseline_splits = {}
         # use the baseline settings as the reference for the controlled comparisons
