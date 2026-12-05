@@ -49,8 +49,6 @@ def make_label_budget_split(labels, seed, train_per_class=20):
 
 def apply_graph_mode(data, graph_mode='citations'):
     """remove only neighbor messages for the feature-only ablation"""
-    # translate the instructor's nested io structure at the experiment boundary
-    # the network continues to receive only features, labels, and propagation data
     if 'graph' in data:
         graph = data['graph']
         data = {
